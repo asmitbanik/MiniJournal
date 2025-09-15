@@ -1,9 +1,12 @@
+
 const express = require('express');
 const Entry = require('../models/Entry');
+const authenticateToken = require('../middleware/authenticateToken');
 const router = express.Router();
 
-// Create entry
-router.post('/', async (req, res) => {
+
+// Create entry (protected)
+router.post('/', authenticateToken, async (req, res) => {
   try {
     const entry = new Entry(req.body);
     await entry.save();
@@ -13,8 +16,9 @@ router.post('/', async (req, res) => {
   }
 });
 
-// Get all entries
-router.get('/', async (req, res) => {
+
+// Get all entries (protected)
+router.get('/', authenticateToken, async (req, res) => {
   try {
     const entries = await Entry.find().sort({ date: -1 });
     res.json(entries);
@@ -23,8 +27,9 @@ router.get('/', async (req, res) => {
   }
 });
 
-// Update entry
-router.patch('/:id', async (req, res) => {
+
+// Update entry (protected)
+router.patch('/:id', authenticateToken, async (req, res) => {
   try {
     const entry = await Entry.findByIdAndUpdate(req.params.id, req.body, { new: true });
     if (!entry) return res.status(404).json({ error: 'Entry not found' });
@@ -34,8 +39,8 @@ router.patch('/:id', async (req, res) => {
   }
 });
 
-// Delete entry
-router.delete('/:id', async (req, res) => {
+// Delete entry (protected)
+router.delete('/:id', authenticateToken, async (req, res) => {
   try {
     const entry = await Entry.findByIdAndDelete(req.params.id);
     if (!entry) return res.status(404).json({ error: 'Entry not found' });

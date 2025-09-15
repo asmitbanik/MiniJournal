@@ -51,10 +51,4 @@ npm run dev
 - Open browser at `http://localhost:5173`
 - Add, edit, and delete journal entries
 
-## Optional Add-ons
-- JWT authentication
-- Rich text editor (e.g., Quill.js)
-- Deployment: Vercel (frontend), Render (backend), MongoDB Atlas (DB)
 
-## License
-MIT

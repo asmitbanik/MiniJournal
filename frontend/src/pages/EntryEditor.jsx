@@ -1,12 +1,16 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 
+
 const EntryEditor = ({ onSave }) => {
   const [content, setContent] = useState('');
 
   const handleSave = async () => {
     try {
-      await axios.post('/entries', { date: new Date(), content });
+      const token = localStorage.getItem('token');
+      await axios.post('/entries', { date: new Date(), content }, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
       setContent('');
       if (onSave) onSave();
     } catch (err) {
